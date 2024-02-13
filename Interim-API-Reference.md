@@ -13,14 +13,7 @@ Helpers are accessed directly via `<api>.`
 
 ### [Token & Target Helpers](https://github.com/esheyw/pf2e-macro-helper-library/wiki/Token-&-Target-Helpers)
 
----
-### String helpers
-#### `localize(str, data = {}, { defaultEmpty = true } = {})`  
-A reimplementaion of `game.i18n.format()` with some extra handling: 
-- Localization strings which contain curly braces that are *not* intended to be substitutions are supported via escaping the opening brace (`\{`)
-- Substitutions that are not provided in `data` but exist in the localization string will default to an empty string (instead of `undefined`) if `defaultEmpty` is `true`
-#### `prependIndefiniteArticle(string)`  
-Returns the provided string prepended with either 'a' or 'an' (lowercase), as appropriate.
+### [String helpers](https://github.com/esheyw/pf2e-macro-helper-library/wiki/String-Helpers)
 
 ---
 ### Error Handling helpers
