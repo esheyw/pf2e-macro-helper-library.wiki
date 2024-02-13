@@ -1,20 +1,17 @@
+## API Access
+The api can always be accessed via the Module object itself. If you are using MHL as a dependency for your module, I recommend something like:
+```js
+export const MHL = () => game.modules.get('pf2e-macro-helper-library').api;
+```
+There are two settings to provide alternate access, both defaulting to off:
+1. Global API Access, if enabled, will put a reference to the api as `mhl` in the global scope. This is useful if you know you won't have any conflicts, primarily are using MHL for the helpers in your own macros, and hate typing boilerplate as above.
+2. Legacy Access, if enabled, will put a reference to the api at `game.pf2emhl`, which was the only access method in early versions. This should only be enabled by the vanishingly few of you who adopted this early and need it to make existing macros not break.
 
 ## [Macros](https://github.com/esheyw/pf2e-macro-helper-library/wiki/Macros)  
 ## Helper Functions
-Helpers are accessed via `game.pf2emhl.`
+Helpers are accessed directly via `<api>.`
 
----
-### Token and Target helpers  
-These are mostly replacing one-liners, but I got tired of typing out all my error handling for this stuff every time.
-#### `oneTokenOnly(fallback = true)`  
-Returns a single token placeable, or errors if more than one. If `fallback` is `true` (default), will attempt to find a token of the user's assigned character on the current scene if no others selected.
-#### `anyTokens(fallback = true)`  
-Returns an array of selected token placeables, erroring if none selected, unless `fallback` is `true`, as above.
-#### `oneTargetOnly(useFirst = false, user = game.user)`  
-Returns a single token placeable, targetted by the specified user (defaulting to the user running the macro). Errors if user has no targets, or more than one target. Can override the latter behaviour with the `useFirst` parameter, which will suppress errors for >1 target and simply return the first target of the given user.
-#### `anyTargets(user = game.user)`
-
-Returns an array of token placeables, targetted by the specified user, as above. Errors if no targets found.
+### [Token & Target Helpers](https://github.com/esheyw/pf2e-macro-helper-library/wiki/Token-&-Target-Helpers)
 
 ---
 ### String helpers
